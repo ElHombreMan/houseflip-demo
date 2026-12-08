@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HouseFlip Demo</title>
+<meta name="claude:search" content="A clickable product demo of HouseFlip, an app that gathers distressed real estate listings such as foreclosures, auctions, bank-owned homes and tax deed sales into one ranked feed. Users filter deals, open a property to see purchase price, after-repair value, max offer, estimated profit, an AI analysis and risk flags, save deals to a pipeline, and view market statistics. Clean teal and slate web app styling, like a real estate investing dashboard or proptech startup prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* VOICE: a shipped proptech product, calm and confident. IDEA: an investor's deal desk. PICTURE: the live app itself. COLOUR and TYPE: teal brand, slate ink, Space Grotesk numbers over Inter. LAYOUT: top bar, side menu, list and detail side by side, stacking on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F8,#0E1116);--card:light-dark(#FFFFFF,#161B22);--ink:light-dark(#101828,#E6EAF0);--sub:light-dark(#475467,#A7B0BE);--mute:light-dark(#5B6474,#929CAB);--line:light-dark(#E4E7EC,#2A313C);--soft:light-dark(#F4F6F8,#1D232C);--acc:light-dark(#0F766E,#2BB3A3);--accInk:light-dark(#0F5E57,#7FDCCF);--accBg:light-dark(#E6F4F1,#12302C);--warnBg:light-dark(#FFF7E8,#2B2112);--warnInk:light-dark(#7A3E06,#F5C67A);--bad:light-dark(#B42318,#FF8A80);--badBg:light-dark(#FEE4E2,#3A1715);--amb:light-dark(#B45309,#E0912F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hd{font-family:'Space Grotesk',Inter,sans-serif}
+.lbl{font-size:12px;font-weight:600;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.money{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px max(2vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+.search{flex:1 1 260px;max-width:520px;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px}
+.search input{flex:1;border:0;background:transparent;font-size:16px;outline:none}
+.right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.pill{font-size:13px;font-weight:600;color:var(--accInk);background:var(--accBg);padding:8px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:600px){.top{position:static}}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center}
+</style>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+    <div><div class="hd" style="font-size:20px;font-weight:700;line-height:1.1">HouseFlip</div><div style="font-size:13px;color:var(--mute)">Find the opportunity others overlook</div></div>
+  </div>
+  <form class="search" id="searchForm" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--mute)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <label class="sr" for="q">Search deals</label>
+    <input id="q" type="search" placeholder="Search address, neighborhood or ZIP" autocomplete="off">
+  </form>
+  <div class="right"><span class="pill">Market: Miami-Dade, FL</span><span class="av" aria-label="Signed in as Miguel">MC</span></div>
+</header>
+
+<style>
+.shell{display:flex;flex-wrap:wrap;min-height:calc(100vh - 69px)}
+.side{flex:1 1 220px;background:var(--card);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:600;text-align:left;text-decoration:none;color:var(--ink)}
+.nav[aria-current=page]{background:var(--accBg);color:var(--accInk)}
+.srcbox{margin-top:18px;padding:14px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5;color:var(--sub)}
+main{flex:999 1 560px;padding:24px max(2vw,16px);display:flex;flex-direction:column;gap:18px}
+.note{background:var(--warnBg);color:var(--warnInk);font-size:13px;padding:10px 14px;border-radius:10px}
+h1{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:14px;color:var(--sub)}
+@media(max-width:820px){.side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px}.srcbox,.side .lbl{display:none}}
+</style>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="lbl" style="padding:0 12px 6px">Workspace</div>
+    <a class="nav" href="#discover" data-v="discover">Discover deals</a>
+    <a class="nav" href="#pipeline" data-v="pipeline"><span>Pipeline</span><span id="pipeCount" style="font-size:13px"></span></a>
+    <a class="nav" href="#market" data-v="market">Market data</a>
+    <div class="srcbox"><b style="color:var(--ink)">Sources merged</b><br>Clerk of Courts, Property Appraiser, Code Enforcement, tax collector and auction calendars, in one feed.</div>
+  </nav>
+
+  <main>
+    <div class="note">Demo: the property listings are sample data. Figures on the Market data screen are real and sourced.</div>
+
+<style>
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.split{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.list{flex:1 1 340px;display:flex;flex-direction:column;gap:10px}
+.card{display:flex;gap:14px;align-items:center;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;transition:border-color .15s,transform .15s}
+.card:hover{transform:translateY(-1px)}
+.card[aria-current=true]{border-color:var(--acc)}
+.score{flex:none;width:52px;height:52px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--sub)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--sub)}
+</style>
+    <section id="v-discover" hidden>
+      <div class="row">
+        <div><h1 class="hd">Distressed deals in Miami-Dade</h1><p class="sub" id="dCount"></p></div>
+        <div style="font-size:13px;color:var(--sub)">Max offer = 70% of after-repair value minus repairs</div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by distress type" style="margin-top:16px"></div>
+      <div class="split" style="margin-top:16px">
+        <div class="list" id="list"></div>
+
+<style>
+.detail{flex:1.3 1 420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--soft);border-radius:12px;padding:12px}
+.stat .v{font-size:clamp(17px,1.6vw,21px);font-weight:700;margin-top:4px}
+.ai{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--acc) 7%,var(--card));border-radius:12px;padding:16px}
+.risk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.lvl{flex:none;width:62px;text-align:center;font-size:12px;font-weight:700;padding:3px 0;border-radius:6px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card)}
+.btn.pri{border:0;background:var(--acc);color:#fff}
+.toast{font-size:13px;color:var(--accInk);min-height:20px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+        <section class="detail" id="detail" aria-label="Property details" aria-live="polite"></section>
+      </div>
+    </section>
+
+<style>
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:12px 16px;background:var(--soft)}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right}
+.small{min-height:38px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.small.del{border:0;background:transparent;color:var(--bad)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.stack tr+tr{border-top:1px solid var(--line)}}
+</style>
+    <section id="v-pipeline" hidden>
+      <h1 class="hd">Your pipeline</h1>
+      <p class="sub">Deals you saved, with the numbers that matter side by side</p>
+      <div id="pipe" style="margin-top:16px"></div>
+    </section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi .big{font-size:clamp(28px,3vw,36px);font-weight:700;line-height:1.1;color:var(--acc)}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,12px);height:220px;margin-top:16px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.bar i{display:block;width:100%;max-width:52px;background:var(--acc);border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow .6s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}}
+.bar span,.mo span{font-size:12px;font-weight:600;color:var(--sub)}
+.mo{display:flex;gap:clamp(4px,1vw,12px);margin-top:6px}.mo span{flex:1;text-align:center;color:var(--mute);font-weight:500}
+@media(max-width:520px){.bar span{font-size:10px}}
+</style>
+    <section id="v-market" hidden>
+      <h1 class="hd">Why Miami-Dade, why now</h1>
+      <p class="sub">Real 2026 figures behind our first market</p>
+      <div class="kpis" style="margin-top:16px">
+        <div class="kpi"><div class="big hd">3,238</div><div style="font-weight:600;margin-top:4px">Miami-Dade mortgage foreclosure filings, Jan to Oct 2026</div><div class="src">Source: Miami-Dade Clerk of the Court</div></div>
+        <div class="kpi"><div class="big hd">#1</div><div style="font-weight:600;margin-top:4px">Florida had the highest state foreclosure rate in H1 2026 (27,494 properties)</div><div class="src">Source: ATTOM Midyear 2026 Foreclosure Report</div></div>
+        <div class="kpi"><div class="big hd">+21%</div><div style="font-weight:600;margin-top:4px">US properties with foreclosure filings, H1 2026 vs H1 2025 (227,548)</div><div class="src">Source: ATTOM Midyear 2026 Foreclosure Report</div></div>
+        <div class="kpi"><div class="big hd" style="color:var(--amb)">21.5%</div><div style="font-weight:600;margin-top:4px">Typical US flip profit margin in Q2 2026, down from 27.6% a year earlier</div><div class="src">Source: ATTOM Q2 2026 Home Flipping Report</div></div>
+      </div>
+      <div class="chart" style="margin-top:16px">
+        <div style="font-weight:700">Miami-Dade foreclosure filings by month, 2026</div>
+        <div style="font-size:13px;color:var(--sub)">January 2025 for comparison: 255 filings</div>
+        <div class="bars" id="bars" role="img" aria-label="Monthly filings from January to October 2026, ranging from 293 to 359"></div>
+        <div class="mo" id="mo" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+const D=[
+ {id:'p1',addr:'1427 NW 23rd St',area:'Allapattah, Miami 33142',type:'Pre-foreclosure',key:'pre',price:235,arv:410,rep:45,score:86,pl:'Est. acquisition',specs:'3 bd · 2 ba · 1,320 sqft · built 1956',when:'Lis pendens filed Aug 2026',src:['Clerk of Courts: lis pendens','Property Appraiser','Code Enforcement'],ai:'Owner holds roughly $110K of equity over the loan balance, so a negotiated sale before auction is realistic. Renovated 3-bed homes nearby resold well above the max offer. The main cost driver is the roof; it is already in the repair estimate.',risks:[['med','Open code case: unpermitted carport, daily fine accruing'],['med','Roof about 22 years old; a 4-point inspection will likely flag it'],['low','Flood zone X: standard insurance pricing']]},
+ {id:'p2',addr:'8810 SW 152nd Ave',area:'Kendall, Miami 33193',type:'Auction',key:'auction',price:255,arv:465,rep:60,score:79,pl:'Opening bid',specs:'4 bd · 2 ba · 1,780 sqft · built 1979',when:'Online auction Dec 16, 2026',src:['Foreclosure auction calendar','Final judgment','Property Appraiser'],ai:'Strong spread between opening bid and resale value, but there is no interior access before the sale. The repair budget includes a 20% cushion for unseen damage. Expect competing bids to push the price toward the max offer.',risks:[['high','No interior inspection possible before auction'],['med','Occupied: possible eviction cost and delay'],['low','No other recorded liens found']]},
+ {id:'p3',addr:'2231 NE 171st St',area:'North Miami Beach 33162',type:'Bank-owned',key:'reo',price:330,arv:440,rep:30,score:58,pl:'List price',specs:'3 bd · 2 ba · 1,410 sqft · built 1962',when:'Bank-owned, listed 41 days ago',src:['MLS listing','Property Appraiser','Recorded deed'],ai:'Clean title and an easy purchase, but the asking price sits above the 70% max offer. Days on market suggest the bank may accept a lower offer; watch it for a price drop rather than buying now.',risks:[['med','Price above max offer; thin profit at list price'],['low','Title cleared by the bank'],['low','Light cosmetic rehab only']]},
+ {id:'p4',addr:'19020 SW 92nd Ct',area:'Cutler Bay 33157',type:'Tax deed',key:'tax',price:150,arv:350,rep:85,score:72,pl:'Opening bid',specs:'3 bd · 1 ba · 1,150 sqft · built 1971',when:'Tax deed sale Jan 8, 2027',src:['Tax collector: tax deed sale','Property Appraiser','Code Enforcement'],ai:'Very low entry price with healthy resale value, but tax deed titles usually need a quiet-title action before a lender or title insurer will touch them. Budget time and legal fees before bidding.',risks:[['high','Title not insurable until a quiet-title action is done'],['med','Heavy rehab: kitchen, bath and electrical'],['low','Vacant since 2024 per utility records']]},
+ {id:'p5',addr:'610 W 49th St, Unit 207',area:'Hialeah 33012',type:'HOA lien',key:'hoa',price:118,arv:205,rep:18,score:74,pl:'Opening bid',specs:'2 bd · 2 ba condo · 960 sqft · built 1986',when:'HOA foreclosure auction Dec 22, 2026',src:['Clerk of Courts: HOA lien','Recorded mortgage','Condo association records'],ai:'Looks cheap, but this is an HOA foreclosure: the first mortgage is not wiped out by this sale. Confirm the remaining loan balance before bidding, or the real cost is far higher than the opening bid.',risks:[['high','First mortgage survives an HOA foreclosure sale'],['med','Building recertification assessment may be due'],['low','Rental restrictions in condo rules']]}
+];
+const L={high:['High','var(--badBg)','var(--bad)'],med:['Medium','light-dark(#FEF0C7,#33270F)','light-dark(#93370D,#F5C67A)'],low:['Low','var(--soft)','var(--sub)']};
+const CH=[['all','All'],['pre','Pre-foreclosure'],['auction','Auction'],['reo','Bank-owned'],['tax','Tax deed'],['hoa','HOA lien']];
+const MV=[315,328,314,350,312,359,293,308,334,325],ML=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n*1000).toLocaleString('en-US');
+const calc=p=>{const max=Math.round((p.arv*.7-p.rep)*1000)/1000,profit=p.arv-p.price-p.rep-p.arv*.1,gap=Math.round((max-p.price)*1000)/1000;return{max,profit,gap,ok:gap>=0}};
+const scoreBg=v=>v>=80?'var(--acc)':v>=65?'var(--amb)':'light-dark(#475467,#5B6474)';
+let saved=['p2'];try{const s=JSON.parse(localStorage.getItem('hf-saved'));if(Array.isArray(s))saved=s.filter(id=>D.some(p=>p.id===id))}catch(e){}
+const st={filter:'all',sel:'p1',q:''};
+const persist=()=>{try{localStorage.setItem('hf-saved',JSON.stringify(saved))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function visible(){const q=st.q.trim().toLowerCase();return D.filter(p=>(st.filter==='all'||p.key===st.filter)&&(!q||(p.addr+' '+p.area+' '+p.type).toLowerCase().includes(q)))}
+
+function renderDiscover(){
+  const vis=visible();
+  if(!vis.some(p=>p.id===st.sel)&&vis[0])st.sel=vis[0].id;
+  $('dCount').textContent=vis.length+(vis.length===1?' property':' properties')+' ranked by AI deal score · updated nightly';
+  $('chips').innerHTML=CH.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.filter===k}">${l} · ${k==='all'?D.length:D.filter(p=>p.key===k).length}</button>`).join('');
+  $('list').innerHTML=vis.length?vis.map(p=>{const c=calc(p);return`<button class="card" data-id="${p.id}" aria-current="${p.id===st.sel}">
+    <div class="score" style="background:${scoreBg(p.score)}"><span class="hd" style="font-size:20px;font-weight:700">${p.score}</span><span style="font-size:10px;font-weight:600;margin-top:2px">SCORE</span></div>
+    <div style="flex:1"><div style="font-weight:700">${esc(p.addr)}</div><div style="font-size:13px;color:var(--sub)">${esc(p.area)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><span class="tag">${esc(p.type)}</span><span class="tag" style="background:${c.ok?'var(--accBg)':'var(--badBg)'};color:${c.ok?'var(--accInk)':'var(--bad)'}">${c.ok?'Under max offer':'Over max offer'}</span></div></div>
+    <div style="flex:none;text-align:right"><div class="hd money" style="font-size:17px;font-weight:700">${money(p.price)}</div><div style="font-size:12px;color:var(--mute)">${esc(p.pl)}</div></div></button>`}).join(''):`<div class="empty">No deals match. Try another filter or clear the search.</div>`;
+  const p=D.find(x=>x.id===st.sel),det=$('detail');
+  if(!vis.length||!p){det.innerHTML='<div class="empty" style="border:0">Select a property to see its analysis.</div>';return}
+  const c=calc(p),isS=saved.includes(p.id);
+  det.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px">${esc(p.type)}</span><span style="font-size:13px;color:var(--sub)">${esc(p.when)}</span></div>
+  <div><h2 class="hd" style="margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.15">${esc(p.addr)}</h2><div style="font-size:14px;color:var(--sub);margin-top:4px">${esc(p.area)} · ${esc(p.specs)}</div></div>
+  <div class="stats">
+    <div class="stat"><div class="lbl">${esc(p.pl)}</div><div class="v hd money">${money(p.price)}</div></div>
+    <div class="stat"><div class="lbl">After-repair value</div><div class="v hd money">${money(p.arv)}</div></div>
+    <div class="stat"><div class="lbl">Est. repairs</div><div class="v hd money">${money(p.rep)}</div></div>
+    <div class="stat"><div class="lbl">Max offer (70%)</div><div class="v hd money">${money(c.max)}</div></div>
+    <div class="stat"><div class="lbl">Est. profit</div><div class="v hd money" style="color:${c.ok?'var(--accInk)':'var(--bad)'}">${money(c.profit)}</div></div>
+    <div class="stat" style="background:${scoreBg(p.score)};color:#fff"><div style="font-size:12px;font-weight:600">Deal score</div><div class="v hd">${p.score} / 100</div></div>
+  </div>
+  <div style="font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;background:${c.ok?'var(--accBg)':'var(--badBg)'};color:${c.ok?'var(--accInk)':'var(--bad)'}">${c.ok?'Under':'Over'} max offer by <span class="money">${money(Math.abs(c.gap))}</span> · profit assumes 10% of ARV for closing and holding costs</div>
+  <div class="ai"><div style="display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accInk)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>AI analysis</div><p style="margin:8px 0 0;font-size:14px;line-height:1.6">${esc(p.ai)}</p></div>
+  <div><div class="lbl" style="margin-bottom:8px">Risk flags</div><div style="display:flex;flex-direction:column;gap:8px">${p.risks.map(([k,t])=>`<div class="risk"><span class="lvl" style="background:${L[k][1]};color:${L[k][2]}">${L[k][0]}</span><span>${esc(t)}</span></div>`).join('')}</div></div>
+  <div><div class="lbl" style="margin-bottom:8px">Merged from</div><div style="display:flex;flex-wrap:wrap;gap:6px">${p.src.map(s=>`<span style="font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--sub);padding:4px 10px;border-radius:999px">${esc(s)}</span>`).join('')}</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn pri" data-save="${p.id}">${isS?'Saved to pipeline ✓':'Save to pipeline'}</button><button class="btn" data-copy="${p.id}">Copy deal summary</button><span class="toast" id="toast"></span></div>`;
+}
+
+function renderPipeline(){
+  $('pipeCount').textContent=saved.length;
+  const rows=D.filter(p=>saved.includes(p.id));
+  $('pipe').innerHTML=rows.length?`<div class="tbl"><table class="stack"><thead><tr><th>Property</th><th>Type</th><th class="n">Price</th><th class="n">Max offer</th><th class="n">Est. profit</th><th class="n">Score</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map(p=>{const c=calc(p);return`<tr>
+    <td><div style="font-weight:700">${esc(p.addr)}</div><div style="font-size:13px;color:var(--sub)">${esc(p.area)}</div></td><td>${esc(p.type)}</td>
+    <td class="n money">${money(p.price)}</td><td class="n money">${money(c.max)}</td><td class="n money" style="font-weight:700;color:${c.ok?'var(--accInk)':'var(--bad)'}">${money(c.profit)}</td>
+    <td class="n"><span style="display:inline-block;min-width:36px;text-align:center;font-weight:700;color:#fff;background:${scoreBg(p.score)};border-radius:6px;padding:3px 6px">${p.score}</span></td>
+    <td style="white-space:nowrap"><button class="small" data-open="${p.id}">Open</button> <button class="small del" data-save="${p.id}">Remove</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty">Nothing saved yet. Open a property on Discover deals and choose Save to pipeline.</div>`;
+}
+
+function renderMarket(){
+  $('bars').innerHTML=MV.map(v=>`<div class="bar"><span>${v}</span><i style="height:${Math.round(v/360*170)}px"></i></div>`).join('');
+  $('mo').innerHTML=ML.map(m=>`<span>${m}</span>`).join('');
+}
+
+function route(){
+  const v=['discover','pipeline','market'].includes(location.hash.slice(1))?location.hash.slice(1):'discover';
+  for(const k of ['discover','pipeline','market'])$('v-'+k).hidden=k!==v;
+  document.querySelectorAll('.nav').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  renderPipeline();if(v==='discover')renderDiscover();if(v==='market')renderMarket();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){st.filter=t.dataset.f;renderDiscover()}
+  else if(t.dataset.id){st.sel=t.dataset.id;renderDiscover();if(innerWidth<900)$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(t.dataset.save){const id=t.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):saved.concat(id);persist();renderPipeline();if(!$('v-discover').hidden)renderDiscover()}
+  else if(t.dataset.open){st.filter='all';st.q='';$('q').value='';st.sel=t.dataset.open;location.hash='discover'}
+  else if(t.dataset.copy){const p=D.find(x=>x.id===t.dataset.copy),c=calc(p);const txt=`${p.addr}, ${p.area} (${p.type})\n${p.pl}: ${money(p.price)} | ARV: ${money(p.arv)} | Repairs: ${money(p.rep)}\nMax offer (70%): ${money(c.max)} | Est. profit: ${money(c.profit)} | Deal score: ${p.score}\n${p.ai}`;
+    const done=m=>{const el=$('toast');if(el)el.textContent=m};
+    try{navigator.clipboard.writeText(txt).then(()=>done('Copied'),()=>done('Copy not allowed here'))}catch(err){done('Copy not allowed here')}}
+});
+$('q').addEventListener('input',e=>{st.q=e.target.value;if(location.hash&&location.hash!=='#discover')location.hash='discover';else renderDiscover()});
+$('searchForm').addEventListener('submit',e=>e.preventDefault());
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
